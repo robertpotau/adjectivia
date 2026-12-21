@@ -2,7 +2,7 @@
    Adjectivia — core helpers: DOM, storage, sound, speech, effects
    ============================================================ */
 'use strict';
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -130,7 +130,9 @@ function loadState() {
 }
 const ST = loadState();
 let saveTimer = 0;
+let wiped = false; // after "erase everything", pagehide must not write the old data back
 function saveAll() {
+  if (wiped) return;
   LS.set('settings', ST.settings); LS.set('profiles', ST.profiles); LS.set('profile', ST.cur); LS.set('prefs', ST.prefs);
 }
 /** debounce saves so a burst of answers does not hit storage every time */

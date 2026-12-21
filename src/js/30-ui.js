@@ -495,7 +495,7 @@ function showSettings() {
     h('div', { class: 'srow' }, h('div', null, h('b', null, 'Class statistics'), h('small', null, 'Forget which words were missed.')),
       h('button', { class: 'btn small', onclick: () => { ST.words = {}; save(); toast('Statistics cleared'); } }, 'Clear')),
     h('div', { class: 'srow' }, h('div', null, h('b', null, 'Erase everything'), h('small', null, 'Names, XP, trophies and settings.')),
-      h('button', { class: 'btn small danger', onclick: () => { if (confirm('Erase ALL saved data of Adjectivia in this browser?')) { ['settings', 'profiles', 'profile', 'prefs', 'active', 'players', 'words'].forEach(LS.del); location.reload(); } } }, 'Erase')),
+      h('button', { class: 'btn small danger', onclick: () => { if (confirm('Erase ALL saved data of Adjectivia in this browser?')) { wiped = true; ['settings', 'profiles', 'profile', 'prefs', 'active', 'players', 'words'].forEach(LS.del); location.reload(); } } }, 'Erase')),
     h('div', { class: 'actions' }, h('button', { class: 'btn primary', onclick: closeModal }, 'Done'))));
 }
 function paintSound() {

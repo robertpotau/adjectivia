@@ -432,7 +432,7 @@ const ICONS = {"1F195":"<svg viewBox=\"0 0 72 72\"><g><path fill=\"#d0cfce\" str
    Adjectivia — core helpers: DOM, storage, sound, speech, effects
    ============================================================ */
 'use strict';
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -560,7 +560,9 @@ function loadState() {
 }
 const ST = loadState();
 let saveTimer = 0;
+let wiped = false; // after "erase everything", pagehide must not write the old data back
 function saveAll() {
+  if (wiped) return;
   LS.set('settings', ST.settings); LS.set('profiles', ST.profiles); LS.set('profile', ST.cur); LS.set('prefs', ST.prefs);
 }
 /** debounce saves so a burst of answers does not hit storage every time */
@@ -1746,7 +1748,7 @@ function showSettings() {
     h('div', { class: 'srow' }, h('div', null, h('b', null, 'Class statistics'), h('small', null, 'Forget which words were missed.')),
       h('button', { class: 'btn small', onclick: () => { ST.words = {}; save(); toast('Statistics cleared'); } }, 'Clear')),
     h('div', { class: 'srow' }, h('div', null, h('b', null, 'Erase everything'), h('small', null, 'Names, XP, trophies and settings.')),
-      h('button', { class: 'btn small danger', onclick: () => { if (confirm('Erase ALL saved data of Adjectivia in this browser?')) { ['settings', 'profiles', 'profile', 'prefs', 'active', 'players', 'words'].forEach(LS.del); location.reload(); } } }, 'Erase')),
+      h('button', { class: 'btn small danger', onclick: () => { if (confirm('Erase ALL saved data of Adjectivia in this browser?')) { wiped = true; ['settings', 'profiles', 'profile', 'prefs', 'active', 'players', 'words'].forEach(LS.del); location.reload(); } } }, 'Erase')),
     h('div', { class: 'actions' }, h('button', { class: 'btn primary', onclick: closeModal }, 'Done'))));
 }
 function paintSound() {
