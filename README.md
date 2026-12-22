@@ -1,11 +1,18 @@
 # Adjectivia
 
+<!-- fitxa-projecte 2026-12-19 -->
+> **What:** English adjectives and feelings game for the whiteboard, 1-6 players (1r-2n ESO)  
+> **Status:** published  
+> **Where:** `_Claude projects\web-jocs\adjectivia` (personal Drive). Before 2026-12-19: `joc-adjectivia` in Claude-Sync  
+> **Published:** https://robertpotau.github.io/games/adjectivia/
+<!-- /fitxa-projecte -->
+
 **Describe it. Feel it. Win it!** A classroom game to learn English adjectives and feelings, designed for the whiteboard: 1 to 6 players take turns, with XP, ranks, trophies and a podium at the end of every game.
 
 *Joc de pissarra per treballar els adjectius en anglès (1r–2n ESO): de 1 a 6 jugadors, 9 modes de joc, 387 adjectius, emocions amb cares i vocabulari amb ajuda en català.*
 
 ## Play
-Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari). No installation, no server, no internet needed (a good internet connection only adds the Nunito font). Press the full-screen button for the whiteboard.
+Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari). No installation, no server, no internet needed (keep the `fonts/` folder next to `index.html` so it uses the Nunito font). Press the full-screen button for the whiteboard.
 
 ## The nine games
 | Game | What you do |

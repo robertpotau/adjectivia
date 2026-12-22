@@ -62,6 +62,6 @@ OpenMoji — emoji and icons (embedded in index.html, downloaded by tools/fetch_
   https://creativecommons.org/licenses/by-sa/4.0/
   The icons are used without changes other than removing whitespace and ids from the SVG files.
 
-Nunito — typeface (loaded from Google Fonts when online)
+Nunito — typeface (served from fonts/)
   Copyright © The Nunito Project Authors. Licensed under the SIL Open Font License, Version 1.1.
   https://openfontlicense.org/
